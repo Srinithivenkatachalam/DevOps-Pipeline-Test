@@ -2,11 +2,18 @@
 # Use Python 3.12 as the base image
 FROM python:3.12-slim
 
-# Set the working directory inside the container
+# Set the working directory
 WORKDIR /app
 
-# Copy Python application into the container
+# Create a non-root user
+RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
+
+# Copy Python application
 COPY app.py .
 
-# Run the Python application
+# Run as a non-root user
+USER appuser
+
+# Start the application
 CMD ["python", "app.py"]
+
